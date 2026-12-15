@@ -1,0 +1,26 @@
+{
+  "campaign-miles": {
+    "pages": 24,
+    "shape": "Aggregate > Sort > Index Only Scan on pings_campaign_time"
+  },
+  "driver-by-email": {
+    "pages": 3,
+    "shape": "Index Scan on drivers_email_lower"
+  },
+  "fleet-day": {
+    "pages": 225,
+    "shape": "Aggregate > Index Only Scan on pings_campaign_time"
+  },
+  "last-position": {
+    "pages": 1527,
+    "shape": "Nested Loop > (Index Only Scan on vehicles_pkey, Limit > Index Scan on pings_vehicle_time)"
+  },
+  "outbox-claim": {
+    "pages": 151,
+    "shape": "Limit > LockRows > Index Scan on push_outbox_unsent"
+  },
+  "ping-feed": {
+    "pages": 23,
+    "shape": "Limit > Index Scan on pings_campaign_time"
+  }
+}
