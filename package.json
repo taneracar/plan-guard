@@ -1,0 +1,44 @@
+{
+  "name": "plan-guard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A CI gate for Postgres: page budgets for queries, and migration checks that observe the locks instead of guessing them from the SQL.",
+  "bin": {
+    "plan-guard": "dist/cli.js"
+  },
+  "scripts": {
+    "plan-guard": "node src/cli.ts",
+    "check": "node src/cli.ts check examples/fleet",
+    "record": "node src/cli.ts record examples/fleet",
+    "migrations": "node src/cli.ts migrations examples/fleet",
+    "unsafe": "node src/cli.ts migrations examples/fleet --dir unsafe --isolated",
+    "report": "node src/cli.ts report examples/fleet --out report/index.html",
+    "dev": "npm run report && node scripts/serve.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "oxlint src test e2e scripts",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "overrides": {
+    "playwright-core": "1.65.2"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "fast-check": "^4.11.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
